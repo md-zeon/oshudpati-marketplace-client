@@ -68,10 +68,9 @@ const MobileNavbarHeader = async () => {
   const navLinks = [
     { label: "Home", href: "/", icon: Home },
     { label: "Shop All", href: "/shop", icon: Store },
-    { label: "Dashboard", href: "/dashboard", icon: Layout },
     { label: "Categories", href: "/categories", icon: Package },
     { label: "Medicines", href: "/medicine", icon: Pill },
-    { label: "Blog", href: "/blog", icon: BookOpen },
+    { label: "About", href: "/about", icon: BookOpen },
   ];
 
   const bottomLinks = [

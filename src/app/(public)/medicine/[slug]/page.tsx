@@ -1,7 +1,7 @@
 import { MedicineService } from "@/services/medicine.service";
 import { getPrices, getDiscountPercentage } from "@/lib/utils";
 import { Medicine } from "@/types";
-import { BadgeCheck, ShieldCheck, Truck } from "lucide-react";
+import { BadgeCheck, CircleX, ShieldCheck, Truck } from "lucide-react";
 import Link from "next/link";
 import { MedicineActions } from "./_components/MedicineActions";
 import { WishlistButton } from "@/components/shared/wishlist/WishlistButton";
@@ -159,7 +159,7 @@ const MedicineDetails = async ({ params }: Props) => {
                 </span>
               ) : (
                 <span className="flex items-center gap-1.5 font-semibold text-danger">
-                  <BadgeCheck className="h-4 w-4" aria-hidden="true" />
+                  <CircleX className="h-4 w-4" aria-hidden="true" />
                   Out of stock
                 </span>
               )}

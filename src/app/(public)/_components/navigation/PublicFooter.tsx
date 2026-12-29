@@ -11,7 +11,7 @@ import {
 const footerLinks = {
   shop: [
     { label: "All Medicines", href: "/shop" },
-    { label: "Categories", href: "/shop" },
+    { label: "Categories", href: "/categories" },
     { label: "Featured", href: "/shop?isFeatured=true" },
     { label: "Top Rated", href: "/shop?sortBy=popular" },
   ],
@@ -23,7 +23,6 @@ const footerLinks = {
   ],
   company: [
     { label: "About Us", href: "/about" },
-    { label: "Blog", href: "/blog" },
     { label: "Terms & Conditions", href: "/terms" },
     { label: "Privacy Policy", href: "/privacy" },
   ],
@@ -198,16 +197,18 @@ const PublicFooter = () => {
             <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-brand-400 shrink-0">
               <Phone className="w-4 h-4" />
             </div>
-            <span className="text-white/90 font-medium">+880 1234-567890</span>
+            <a href="tel:+8801521721040" className="text-white/90 font-medium hover:text-white transition-colors">
+              +880 1521-721040
+            </a>
           </div>
 
           <div className="flex items-center gap-3 bg-white/5 p-3.5 rounded-xl border border-white/10 lg:border-none lg:bg-transparent lg:p-0 sm:col-span-2 lg:col-span-1">
             <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-brand-400 shrink-0">
               <Mail className="w-4 h-4" />
             </div>
-            <span className="text-white/90 font-medium">
-              support@oshudpati.com
-            </span>
+            <a href="mailto:hello@oshudpati.com" className="text-white/90 font-medium hover:text-white transition-colors">
+              hello@oshudpati.com
+            </a>
           </div>
         </div>
       </div>

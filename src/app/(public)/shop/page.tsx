@@ -78,7 +78,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
   );
 
   return (
-    <div className="mx-auto max-w-350 px-4 py-8">
+    <div className="space-y-6">
       <ShopHeader
         params={params}
         medicinesCount={medicines.length}

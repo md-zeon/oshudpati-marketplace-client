@@ -29,10 +29,10 @@ export function SectionHeader({
       {viewAllHref && (
         <Link
           href={viewAllHref}
-          className="inline-flex min-h-11 items-center gap-1 rounded-md text-sm font-semibold text-brand-700 transition-colors hover:text-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+          className="group inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-semibold text-brand-700 transition-colors hover:text-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
         >
           {viewAllText}
-          <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
         </Link>
       )}
     </div>

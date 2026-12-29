@@ -8,7 +8,10 @@ import { Plus } from "lucide-react";
 import { toast } from "sonner";
 
 const MinimalistAddToCart = ({ medicine }: { medicine: Medicine }) => {
+  const isOutOfStock = medicine.stockQuantity <= 0;
+
   const handleAddToCart = async (quantity: number) => {
+    if (isOutOfStock) return;
     const res = await addToCart(medicine.id, quantity);
     if (res?.success && res?.mode === "database") {
       toast.success(
@@ -57,13 +60,14 @@ const MinimalistAddToCart = ({ medicine }: { medicine: Medicine }) => {
   return (
     <div>
       <Button
-        className="flex items-center border-brand text-brand cursor-pointer justify-center hover:bg-brand-600 hover:text-white rounded-full p-2 md:px-3 md:py-1.5 md:rounded-xl transition-all duration-200 active:scale-95 group/btn"
+        className="flex items-center border-brand text-brand cursor-pointer justify-center hover:bg-brand-600 hover:text-white rounded-full p-2 md:px-3 md:py-1.5 md:rounded-xl transition-all duration-200 active:scale-95 group/btn disabled:opacity-50 disabled:cursor-not-allowed"
         variant="outline"
-        aria-label={`Add ${medicine.name} to cart`}
+        aria-label={isOutOfStock ? `${medicine.name} is out of stock` : `Add ${medicine.name} to cart`}
         onClick={() => handleAddToCart(1)}
+        disabled={isOutOfStock}
       >
         <Plus className="w-4 h-4 md:mr-1" />
-        <span className="hidden md:inline text-xs font-semibold">Add</span>
+        <span className="hidden md:inline text-xs font-semibold">{isOutOfStock ? "Out" : "Add"}</span>
       </Button>
     </div>
   );

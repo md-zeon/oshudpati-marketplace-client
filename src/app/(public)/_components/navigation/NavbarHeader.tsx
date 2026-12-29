@@ -73,7 +73,7 @@ const NavbarHeader = () => {
             <SelectGroup>
               <SelectItem value="en">English</SelectItem>
               <SelectItem value="bn" disabled className="cursor-not-allowed">
-                Bengali (বাংলা)
+                বাংলা (soon)
               </SelectItem>
             </SelectGroup>
           </SelectContent>

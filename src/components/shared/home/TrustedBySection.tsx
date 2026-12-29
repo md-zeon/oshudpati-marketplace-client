@@ -56,14 +56,14 @@ export function TrustedBySection() {
     <section className="py-12 sm:py-16">
       {/* Header */}
       <div className="flex flex-col items-center text-center gap-3 mb-10">
-        <span className="inline-flex items-center gap-1.5 bg-gray-50 text-gray-600 rounded-full px-3 py-1 text-[11px] font-bold tracking-wider uppercase">
+        <span className="inline-flex items-center gap-1.5 bg-brand-50 text-brand-700 rounded-full px-3 py-1 text-[11px] font-bold tracking-wider uppercase">
           <ShieldCheck className="w-3.5 h-3.5" />
-          Trusted By
+          Trusted Partners
         </span>
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">
+        <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
           Partners & Brands We Work With
         </h2>
-        <p className="text-sm text-gray-500 max-w-xl leading-relaxed">
+        <p className="text-sm text-muted-foreground max-w-xl leading-relaxed">
           We collaborate with leading pharmaceutical companies and healthcare
           brands to bring you authentic products.
         </p>
@@ -72,8 +72,8 @@ export function TrustedBySection() {
       {/* Infinite Slider */}
       <div className="relative">
         {/* Fade edges for a polished look */}
-        <div className="absolute inset-y-0 left-0 w-24 bg-linear-to-r from-white to-transparent z-10 pointer-events-none" />
-        <div className="absolute inset-y-0 right-0 w-24 bg-linear-to-l from-white to-transparent z-10 pointer-events-none" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-linear-to-r from-background to-transparent sm:w-24" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-linear-to-l from-background to-transparent sm:w-24" />
 
         <InfiniteSlider
           gap={24}

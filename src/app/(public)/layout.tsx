@@ -15,8 +15,8 @@ export const dynamic = "force-dynamic";
 
 const PublicLayout = async ({ children }: { children: React.ReactNode }) => {
   const medicineResponse = await MedicineService.getMedicines(
-    { limit: 100 },
-    { revalidate: 60 },
+    { limit: 60, sortBy: "popular" },
+    { revalidate: 120 },
   );
 
   const initialMedicines: Medicine[] = medicineResponse?.success
@@ -37,7 +37,7 @@ const PublicLayout = async ({ children }: { children: React.ReactNode }) => {
       <MobileNavbarHeader />
 
       {/* Main Content */}
-      <main className="w-full max-w-360 mx-auto p-4">
+      <main id="main-content" className="mx-auto w-full max-w-360 px-4 py-6 sm:px-6 lg:px-8">
         <AppBreadcrumb />
         <PageTransition>{children}</PageTransition>
       </main>

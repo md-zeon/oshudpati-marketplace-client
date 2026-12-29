@@ -1,6 +1,6 @@
 "use client";
 
-import { Heart, MapPin } from "lucide-react";
+import { Heart, CircleHelp } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -10,8 +10,8 @@ const navLinks = [
   { name: "Shop", href: "/shop" },
   { name: "Categories", href: "/categories" },
   { name: "Medicines", href: "/medicine" },
+  { name: "About", href: "/about" },
   { name: "Contact", href: "/contact" },
-  { name: "Blog", href: "/blog" },
 ];
 
 const NavbarFooter = () => {
@@ -65,14 +65,14 @@ const NavbarFooter = () => {
           href="/faq"
           aria-current={pathname === "/faq" ? "page" : undefined}
           className={cn(
-            "flex min-h-10 items-center gap-1 rounded-sm text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600",
+            "flex min-h-10 items-center gap-1.5 rounded-sm text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600",
             pathname === "/faq"
               ? "text-brand-700"
               : "text-muted-foreground hover:text-brand-700",
           )}
         >
-          <MapPin aria-hidden="true" className="text-brand-600" size={14} />
-          <span>FAQ</span>
+          <CircleHelp aria-hidden="true" className="text-brand-600" size={14} />
+          <span>Help & FAQ</span>
         </Link>
       </div>
     </nav>

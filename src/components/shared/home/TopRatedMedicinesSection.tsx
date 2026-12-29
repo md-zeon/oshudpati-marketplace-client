@@ -42,16 +42,16 @@ export function TopRatedMedicinesSection({
                 href={`/medicine/${medicine.slug}`}
                 className="flex items-center gap-4 flex-1 min-w-0"
               >
-                <div className="w-16 h-16 sm:w-20 sm:h-20 bg-muted rounded-xl shrink-0 flex items-center justify-center p-2 border border-border-default">
+                <div className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border border-border-default bg-muted p-2 sm:h-20 sm:w-20">
                   <Image
                     src={
                       primaryImage?.imageUrl ||
                       "/images/placeholder-medicine.png"
                     }
                     alt={primaryImage?.altText || medicine.name}
-                    width={80}
-                    height={80}
-                    className="object-contain transition-transform duration-300 group-hover:scale-105"
+                    fill
+                    sizes="80px"
+                    className="object-contain p-2 transition-transform duration-300 group-hover:scale-105"
                   />
                 </div>
 

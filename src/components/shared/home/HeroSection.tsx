@@ -28,14 +28,15 @@ export function HeroSection() {
       <div className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-trust-400/10 blur-3xl" />
 
       {/* Bangladesh Map */}
-      <div className="absolute inset-y-0 right-0 z-0 flex w-full items-center justify-end pr-4 select-none md:w-1/2">
-        <div className="relative h-120 w-85 opacity-20 md:h-175 md:w-125 md:opacity-30">
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-0 flex w-full items-center justify-end pr-4 select-none md:w-1/2" aria-hidden="true">
+        <div className="relative h-120 w-85 opacity-15 md:h-175 md:w-125 md:opacity-25">
           <Image
             src="/bd.svg"
-            alt="Bangladesh Map"
+            alt=""
             fill
             priority
-            className="pointer-events-none object-contain"
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="object-contain"
           />
           <TooltipProvider>
             {divisions.map((division, index) => (

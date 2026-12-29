@@ -57,10 +57,11 @@ export const NavbarSearch = ({ medicines = [] }: NavbarSearchProps) => {
   };
 
   return (
-    <div ref={containerRef} className="w-full max-w-xl relative mx-auto">
+    <div ref={containerRef} className="relative mx-auto w-full max-w-xl">
       <form onSubmit={handleFormSubmit} className="relative flex items-center">
         <Input
-          type="text"
+          type="search"
+          aria-label="Search medicines"
           placeholder="Search medicines, generics, manufacturers..."
           value={query}
           onChange={(e) => {
@@ -68,30 +69,30 @@ export const NavbarSearch = ({ medicines = [] }: NavbarSearchProps) => {
             setIsOpen(true);
           }}
           onFocus={() => setIsOpen(true)}
-          className="w-full h-11 pl-11 pr-10 rounded-full border border-slate-200 bg-slate-50 focus-visible:bg-white text-sm focus-visible:ring-1 focus-visible:ring-primary"
+          className="h-11 w-full rounded-full border-border-default bg-surface-card pl-11 pr-10 text-sm shadow-xs focus-visible:bg-background focus-visible:ring-2 focus-visible:ring-brand-600/20"
         />
-        <Search className="absolute left-4 h-4 w-4 text-slate-400 pointer-events-none" />
+        <Search className="pointer-events-none absolute left-4 h-4 w-4 text-muted-foreground" />
         {query && (
           <button
             type="button"
             onClick={() => setQuery("")}
-            className="absolute right-4 text-slate-400 hover:text-slate-600 transition-colors"
+            aria-label="Clear search"
+            className="absolute right-3 inline-flex size-7 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           >
             <X className="h-4 w-4" />
           </button>
         )}
       </form>
 
-      {/* AUTOCOMPLETE SUGGESTIONS POPUP */}
       {isOpen && query.trim().length > 0 && (
-        <div className="absolute top-full left-0 right-0 mt-2 bg-white border rounded-2xl shadow-xl z-100 max-h-95 overflow-y-auto p-2 animate-in fade-in-50 slide-in-from-top-1 duration-150">
+        <div className="absolute inset-x-0 top-full z-100 mt-2 max-h-95 overflow-y-auto rounded-2xl border border-border-default bg-card p-2 shadow-xl animate-in fade-in-50 slide-in-from-top-1 duration-150">
           {filteredResults.length === 0 ? (
-            <div className="text-center py-6 text-sm text-muted-foreground">
-              No matching medicines found.
+            <div className="px-3 py-8 text-center text-sm text-muted-foreground">
+              No matching medicines found for <span className="font-medium text-foreground">&quot;{query}&quot;</span>.
             </div>
           ) : (
             <>
-              <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+              <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                 Suggested Products
               </div>
               <div className="space-y-0.5">
@@ -99,36 +100,35 @@ export const NavbarSearch = ({ medicines = [] }: NavbarSearchProps) => {
                   <button
                     key={medicine.id}
                     onClick={() => handleSelect(medicine.slug)}
-                    className="w-full text-left px-3 py-2.5 rounded-xl text-sm flex items-center justify-between hover:bg-slate-50 transition-colors group"
+                    className="group flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm transition-colors hover:bg-brand-50"
                   >
-                    <div className="flex items-center gap-3">
-                      <div className="p-2 bg-primary/10 rounded-lg shrink-0">
-                        <Pill className="h-4 w-4 text-primary" />
+                    <div className="flex min-w-0 items-center gap-3">
+                      <div className="shrink-0 rounded-lg bg-brand-50 p-2 ring-1 ring-brand-100">
+                        <Pill className="h-4 w-4 text-brand-700" />
                       </div>
-                      <div className="flex flex-col">
-                        <span className="font-bold text-slate-800 group-hover:text-primary transition-colors">
+                      <div className="flex min-w-0 flex-col">
+                        <span className="truncate font-semibold text-foreground transition-colors group-hover:text-brand-700">
                           {medicine.name}
                         </span>
-                        <span className="text-xs text-muted-foreground font-normal italic">
-                          {medicine.genericName} • {medicine.strength}
+                        <span className="truncate text-xs text-muted-foreground">
+                          {medicine.genericName}{medicine.strength ? ` · ${medicine.strength}` : ""}
                         </span>
                       </div>
                     </div>
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 bg-slate-100 px-2 py-1 rounded-md group-hover:bg-white group-hover:border transition-all">
+                    <span className="ml-3 hidden shrink-0 rounded-md bg-muted px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground sm:inline">
                       {medicine.manufacturerName}
                     </span>
                   </button>
                 ))}
               </div>
 
-              {/* See All Redirect Link */}
-              <div className="border-t mt-2 pt-2 px-1">
+              <div className="mt-2 border-t border-border-default px-1 pt-2">
                 <button
                   onClick={() => {
                     setIsOpen(false);
                     router.push(`/shop?search=${encodeURIComponent(query)}`);
                   }}
-                  className="w-full text-center text-xs text-primary font-bold bg-primary/5 hover:bg-primary/10 rounded-xl py-2 transition-colors"
+                  className="w-full rounded-xl bg-brand-50 py-2.5 text-center text-xs font-bold text-brand-700 transition-colors hover:bg-brand-100"
                 >
                   See all results for &quot;{query}&quot;
                 </button>

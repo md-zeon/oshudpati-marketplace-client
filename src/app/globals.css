@@ -102,10 +102,8 @@
   --success: #16a34a;
   --info: #2563eb;
 
-  /* ===== SURFACE COLORS =====
-     NOTE: semantic surface tokens keep their original values so the
-     palette is applied incrementally by page agents, not globally. */
-  --background: #ffffff;
+  /* ===== SURFACE COLORS ===== */
+  --background: #fbfcfa;
   --foreground: #0f172a;
   --surface: #ffffff;
   --surface-card: #f8fafc;
@@ -365,6 +363,9 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-fredoka);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* Scrollbar styling */
@@ -389,6 +390,42 @@ body {
 /* Smooth scroll */
 html {
   scroll-behavior: smooth;
+}
+
+/* Base polish */
+*,
+*::before,
+*::after {
+  border-color: var(--border-default);
+}
+
+::selection {
+  background: #d6f7e9;
+  color: #042e2a;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-600);
+  outline-offset: 2px;
+}
+
+img,
+svg,
+video {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Custom utility for staggered children animation */
